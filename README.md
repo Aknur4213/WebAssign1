@@ -104,3 +104,43 @@ The GET route at `/` was updated to return the HTML page by `res.send(renderPage
 ### Browser Result
 
 ![BMI calculator form](screenshots/04-form-browser.png)
+
+
+## Step 5. POST Route and Server-Side Validation
+
+A POST route was implemented at `/calculate-bmi` to receive the weight and height submitted by the HTML form.
+
+Submitted values are proccessed by the URL-encoded body parsing middleware and then accessed through `req.body`.
+
+### POST Request Processing
+
+![POST request](screenshots/05-post-request.png)
+
+### Server-Side Validation
+
+The `isValidInput()` function was created checks both submitted values for this:
+- Are present and not empty.
+- Can be converted into finite numbers.
+- Are strictly greater than zero.
+
+Invalid requests receive HTTP status 400 (Bad Request).
+The `pageRendering()` function was modified to support displaying validation error messages.
+
+![Validation code](screenshots/05-validation-code.png)
+
+### Successful Request
+
+![Valid response](screenshots/05-valid-response.png)
+
+### Invalid Request
+
+I have used in my code the curl command to test server-side validation can work independently of the HTML form.
+
+![Invalid response](screenshots/05-invalid-response.png)
+
+### Client-Side Validation
+
+HTML input attributes prevent ordinary submissions
+of empty or invalid values.
+
+![Client-side validation](screenshots/05-client-validation.png)

@@ -1,5 +1,5 @@
 
-function pageRendering() {
+function pageRendering(error = "") {
     return `
         <!DOCTYPE html>
         <html lang="en">
@@ -28,6 +28,9 @@ function pageRendering() {
                 <button type="submit">Show result</button>
 
             </form>
+
+            ${error ? `<p>${error}</p>` : ""}
+
         </body>
         </html>
     `;
