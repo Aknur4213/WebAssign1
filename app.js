@@ -1,10 +1,11 @@
-
 const express = require("express");
+const path = require("path");
 const pageRendering = require("./render");
 const app = express();
 const PORT = 3000;
 
 app.use(express.urlencoded({ extended: true }));
+app.use(express.static(path.join(__dirname, "public")));
 
 function isValidInput(value) {
     return typeof value === "string" &&
@@ -17,17 +18,31 @@ function calculateBMI(weight, height) {
     return weight / (height ** 2);
 }
 
+
 function getCategory(bmi) {
     if (bmi < 18.5) {
-        return "Underweight";
+        return {
+            category: "Underweight",
+            color: "underweight"
+        };
     } else if (bmi < 25) {
-        return "Normal weight";
+        return {
+            category: "Normal weight",
+            color: "normal"
+        };
     } else if (bmi < 30) {
-        return "Overweight";
+        return {
+            category: "Overweight",
+            color: "overweight"
+        };
     } else {
-        return "Obese";
+        return {
+            category: "Obese",
+            color: "obese"
+        };
     }
 }
+
 
 app.get("/", (req, res) => {
     res.send(pageRendering());
@@ -57,11 +72,12 @@ app.post("/calculate-bmi", (req, res) => {
         );
     }
 
-    const category = getCategory(bmi);
-
+    const categoryInfo = getCategory(bmi);
+    
     const result = {
         bmi: bmi.toFixed(2),
-        category: category
+        category: categoryInfo.category,
+        color: categoryInfo.color
     };
 
     res.send(pageRendering("", result));
