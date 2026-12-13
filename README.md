@@ -264,3 +264,79 @@ validation were preserved.
 ### Reset Functionality
 
 The reset link sends a GET request to `/`, reusing the existing route to display an empty calculator without previous results.
+
+## Step 8. Final Testing
+
+The completed BMI calculator was tested to verify the functionality of the server, HTTP routes,
+input validation, BMI calculation, category classification and responsive interface.
+
+### Functional Testing Results
+
+| Weight (kg) | Height (m) | Expected result |
+|---|---|---|
+| 50 | 1.70 | 17.30 - Underweight |
+| 65 | 1.70 | 22.49 - Normal weight |
+| 80 | 1.70 | 27.68 - Overweight |
+| 100 | 1.70 | 34.60 - Obese |
+| -65 | 1.70 | Invalid input |
+| 65 | 0 | Invalid input |
+| 65 | 170 | Invalid height unit |
+
+HTTP requests were tested using curl to verify
+that server-side validation works independently
+of the browser.
+
+Valid requests return HTTP 200, while invalid
+submitted values return HTTP 400.
+
+### Final Application
+
+![Final application](screenshots/08-final-application.png)
+
+### Final Backend Testing
+
+![Backend testing](screenshots/08-backend-testing.png)
+
+## Project Structure
+
+- `app.js` - Express server, middleware, routing,
+  input validation and BMI calculation.
+- `render.js` - Dynamic HTML generation.
+- `public/style.css` - Styling, responsive layout
+  and color-coded results.
+- `screenshots/` - Development and testing evidence.
+- `package.json` - Project configuration and dependencies.
+- `package-lock.json` - Exact dependency versions.
+- `.gitignore` - Excludes unnecessary and sensitive files.
+- `README.md` - Project documentation and report.
+
+## How to Run the Project
+
+1. Clone the repository.
+2. Open the project folder in Visual Studio Code.
+3. Install dependencies using `npm install`.
+4. Start the server using `node app.js`.
+5. Open `http://localhost:3000` in a browser.
+
+## Additional Improvements
+
+- Height range validation to prevent incorrect
+  submissions in centimeters.
+- Custom yellow color scheme based on #FFD33D.
+- Color-coded BMI category reference section.
+- Reset functionality using the existing GET route.
+- Separation of backend logic, HTML generation
+  and CSS styling.
+
+## Conclusion
+
+During this assignment, I developed a BMI calculator using Node.js and Express.js.
+
+I learned how a backend server communicates with a client through HTTP requests and responses, how routing works, and how middleware processes
+submitted form data.
+
+I implemented client-side and server-side validation, BMI calculation, category classification and dynamic HTML generation.
+
+The application was developed gradually, with separate Git commits documenting the implementation of each major feature.
+
+ChatGPT has asssisted me in understanding bacis concepts behind backend, how to connect CSS, understand the commmands used in this assignemnt and how to test the server responsiveness through command prompt. As well as how to install Node js, npm and express.
