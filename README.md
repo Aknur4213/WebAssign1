@@ -144,3 +144,55 @@ HTML input attributes prevent ordinary submissions
 of empty or invalid values.
 
 ![Client-side validation](screenshots/05-client-validation.png)
+
+
+
+## Step 6. BMI Calculation and Categories
+
+The `calculateBMI()` function was implemented to calculate the Body Mass Index using the formula:
+
+BMI formula: weight (kg) / height² (m)
+
+The `getCategory()` function determines the BMI category using conditional statements.
+
+The calculation and classification were separated into individual functions to improve code organization and reusability.
+
+### Calculation and Classification
+
+![Calculation functions](screenshots/06-calculation-code.png)
+
+### POST Route Implementation
+
+After server-side validation, the submitted values are converted into numbers and passed to the calculation function.
+
+The result is formatted to two decimal places using `toFixed(2)`.
+
+Category determination is performed before rounding. Continuous category boundaries of 18.5, 25 and 30 are used to avoid gaps between categories.
+
+The calculated BMI and category are stored in a result object.
+
+![POST route](screenshots/06-post-route.png)
+
+### Dynamic Result Rendering
+
+The `pageRendering()` function in `render.js` was modified to accept an optional result object.
+
+Conditional rendering is used to display the BMI and its category after successful form submission.
+
+![Result rendering](screenshots/06-render-result.png)
+
+### Testing: Underweight
+
+![Underweight result](screenshots/06-underweight.png)
+
+### Testing: Normal Weight
+
+![Normal weight result](screenshots/06-normal.png)
+
+### Testing: Overweight
+
+![Overweight result](screenshots/06-overweight.png)
+
+### Testing: Obese
+
+![Obese result](screenshots/06-obese.png)

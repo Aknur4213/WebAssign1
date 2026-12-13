@@ -1,5 +1,5 @@
 
-function pageRendering(error = "") {
+function pageRendering(error = "", result = null) {
     return `
         <!DOCTYPE html>
         <html lang="en">
@@ -23,13 +23,21 @@ function pageRendering(error = "") {
                 <label for="height">Height (m):</label>
                 <input type="number" id="height"
                        name="height" step="any"
-                       min="0.01" required>
+                       min="0.3" max="3"
+                       placeholder="e.g. 1.70" required>
 
                 <button type="submit">Show result</button>
 
             </form>
 
             ${error ? `<p>${error}</p>` : ""}
+
+            ${result ? `
+                <div class="result">
+                    <h2>Your BMI: ${result.bmi}</h2>
+                    <p>Category: ${result.category}</p>
+                </div>
+            ` : ""}
 
         </body>
         </html>
